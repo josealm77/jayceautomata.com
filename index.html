@@ -356,6 +356,59 @@
       .foot-small { color: var(--muted); font-size: 0.93rem; margin: 0; }
       .foot-base { border-top: 1px solid var(--line); padding-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 26px; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
 
+      /* Founder letter — terminal popup */
+      .letter-overlay {
+        position: fixed; inset: 0; z-index: 60;
+        background: rgba(28, 12, 8, 0.62);
+        display: none; align-items: center; justify-content: center;
+        padding: 18px;
+      }
+      .letter-overlay.open { display: flex; }
+      .letter-term {
+        width: 100%; max-width: 680px;
+        max-height: calc(100vh - 36px); max-height: calc(100dvh - 36px);
+        display: flex; flex-direction: column;
+        background: #17110d; color: #ffe8cf;
+        border: 1px solid #4a3423; border-radius: 12px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+        overflow: hidden;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+      }
+      .letter-bar {
+        display: flex; align-items: center; gap: 10px; flex: none;
+        background: #241a13; border-bottom: 1px solid #4a3423;
+        padding: 9px 12px 9px 14px;
+      }
+      .letter-dots { display: flex; gap: 7px; flex: none; }
+      .letter-dots span { width: 12px; height: 12px; border-radius: 50%; display: block; }
+      .letter-dots span:nth-child(1) { background: #f26076; }
+      .letter-dots span:nth-child(2) { background: #f2a03d; }
+      .letter-dots span:nth-child(3) { background: #57a773; }
+      .letter-title {
+        flex: 1; text-align: center; font-size: 0.85rem; color: #d9b48f;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      .letter-close {
+        flex: none; width: 38px; height: 38px; border-radius: 8px;
+        border: 1px solid #4a3423; background: transparent; color: #ffe8cf;
+        font-family: inherit; font-size: 1.2rem; line-height: 1; cursor: pointer;
+        display: grid; place-items: center;
+      }
+      .letter-close:hover { background: #33241a; }
+      .letter-body { overflow-y: auto; padding: 26px 28px 30px; font-size: 0.97rem; line-height: 1.75; }
+      .letter-body p { margin: 0 0 1.15em; }
+      .letter-body p:last-child { margin-bottom: 0; }
+      .letter-body .hello { font-size: 1.18rem; font-weight: 700; color: #ffc85c; }
+      .letter-body .sign { color: #ffc85c; font-weight: 700; }
+      .letter-body a { color: #ffb84d; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+      .letter-body a:hover { color: #ffc85c; }
+      @media (max-width: 600px) {
+        .letter-overlay { padding: 10px; }
+        .letter-term { max-height: calc(100vh - 20px); max-height: calc(100dvh - 20px); }
+        .letter-body { padding: 20px 18px 24px; font-size: 0.92rem; }
+        .letter-title { text-align: left; }
+      }
+
       @media (max-width: 900px) {
         header.site { position: static; }
         .hero-grid { grid-template-columns: 1fr; gap: 30px; padding-top: 42px; }
@@ -413,6 +466,7 @@
             <div class="hero-ctas">
               <a class="btn btn-primary" href="https://github.com/josealm77/miniguardian-releases/releases">Get MiniGuardian — free beta</a>
               <a class="btn btn-ghost" href="https://github.com/josealm77/miniguardian-releases">Read the docs on GitHub</a>
+              <button type="button" class="btn btn-ghost" id="letterOpen">A letter from Jose</button>
             </div>
             <div class="hero-facts">
               <span>Current release: 0.9.1-beta-45</span>
@@ -1004,6 +1058,29 @@ $ sha256sum -c SHA256SUMS</pre>
       </div>
     </footer>
 
+    <!-- Founder letter popup -->
+    <div class="letter-overlay" id="letterOverlay">
+      <div class="letter-term" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
+        <div class="letter-bar">
+          <span class="letter-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="letter-title" id="letterTitle">jose@jayce-automata: ~/letter.txt</span>
+          <button type="button" class="letter-close" id="letterClose" aria-label="Close letter">×</button>
+        </div>
+        <div class="letter-body">
+          <p class="hello">Hello, World.</p>
+          <p>I’m Jose Almendarez. I’m just a regular person trying to fix a broken system.</p>
+          <p>I created this out of my love for humanity, to make sure we evolve alongside AI safely.</p>
+          <p>I built MiniGuardian because AI is getting stronger every day, and the systems we all depend on weren’t built for that. Most security tools watch and report. I wanted one that protects you — that stops the bad thing from happening, tells you why in plain words, and learns from it so it doesn’t happen to anyone else.</p>
+          <p>It’s not about money anymore. It’s about safety and security. I built this to stop people from worrying about an AI apocalypse, to ease their minds and show them there is a safer way to code and manage systems.</p>
+          <p>A few things I won’t compromise on. Your information stays yours — MiniGuardian records attacks, never you. It will never be used to build weapons, and it will never be sold to anyone who would. And it will always tell you the truth about what it did and why. Transparency equals trust and truth.</p>
+          <p>If you use it, Codie will show up when something really matters. Approvals come one after another until they all look the same — she’s there so the important ones don’t slip past you.</p>
+          <p>We keep you and your information safe. That’s the whole point.</p>
+          <p>I’m trying to build a company whose sole focus is keeping humanity safe and secure. <a href="https://donate.stripe.com/dRm3cuejX82l53I0288EM00">Please consider donating</a>.</p>
+          <p class="sign">— Jose</p>
+        </div>
+      </div>
+    </div>
+
     <script>
       (function () {
         var scenarios = {
@@ -1083,6 +1160,31 @@ $ sha256sum -c SHA256SUMS</pre>
         });
         document.getElementById("btnAllow").addEventListener("click", showAllowed);
         document.getElementById("btnDeny").addEventListener("click", showDenied);
+      })();
+    </script>
+    <script>
+      (function () {
+        var openBtn = document.getElementById("letterOpen");
+        var overlay = document.getElementById("letterOverlay");
+        var closeBtn = document.getElementById("letterClose");
+        function openLetter() {
+          overlay.classList.add("open");
+          document.body.style.overflow = "hidden";
+          closeBtn.focus();
+        }
+        function closeLetter() {
+          overlay.classList.remove("open");
+          document.body.style.overflow = "";
+          openBtn.focus();
+        }
+        openBtn.addEventListener("click", openLetter);
+        closeBtn.addEventListener("click", closeLetter);
+        overlay.addEventListener("click", function (e) {
+          if (e.target === overlay) closeLetter();
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && overlay.classList.contains("open")) closeLetter();
+        });
       })();
     </script>
   </body>
