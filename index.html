@@ -205,6 +205,19 @@
       .proof-stat .lbl { display: block; margin-top: 6px; font-weight: 700; font-size: 0.94rem; color: var(--code-ink); }
       .proof-note { margin: 0; max-width: 62em; opacity: 0.85; font-size: 0.98rem; }
 
+      /* Dashboard */
+      section.dark { background: var(--code-bg); color: var(--code-ink); }
+      section.dark .kicker { color: var(--sun-1); }
+      section.dark .purpose { color: var(--code-ink); }
+      section.dark .section-lede { color: var(--code-ink); opacity: 0.88; }
+      section.dark .guard-item { border-bottom-color: rgba(255, 232, 207, 0.28); }
+      section.dark .guard-item p { color: var(--code-ink); opacity: 0.85; }
+      section.dark code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255, 232, 207, 0.14); padding: 1px 6px; border-radius: 5px; }
+      .dash-close { max-width: 46em; }
+      .dash-close p { margin: 0 0 14px; color: var(--code-ink); opacity: 0.9; }
+      .dash-close p:last-child { margin-bottom: 0; }
+      .dash-close strong { color: var(--sun-1); opacity: 1; }
+
       /* Catches */
       .catch-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 34px; }
       .catch {
@@ -352,6 +365,7 @@
         <nav class="links" aria-label="Main">
           <a href="#miniguardian">MiniGuardian</a>
           <a href="#ai-containment">AI Containment</a>
+          <a href="#dashboard">Dashboard</a>
           <a href="#browser-guard">Browser Guard</a>
           <a href="#download">Download</a>
           <a href="#docs">Docs</a>
@@ -592,6 +606,67 @@
               <h3>The kernel judge</h3>
               <p>An independent copy of the decision engines runs in its own small virtual machine, and it must agree with the daemon's decisions. If the judge disagrees — or vanishes — the daemon treats that as an attack on itself and locks down rather than run unchecked.</p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- The dashboard -->
+      <section class="dark" id="dashboard">
+        <div class="wrap">
+          <p class="kicker">The dashboard</p>
+          <h2>You see everything. Attackers see a mask.</h2>
+          <p class="purpose">This is to keep people and their systems safe.</p>
+          <p class="section-lede">
+            One command — <code>sudo miniguard-status</code> — opens a live threat dashboard on your
+            own machine, with six windows. Nothing about your system is hidden from you.
+          </p>
+          <div class="guard-grid">
+            <div class="guard-item">
+              <span class="tick" aria-hidden="true">✓</span>
+              <div>
+                <h3>Main dashboard</h3>
+                <p>The threat state right now — Calm, Suspicious, Hostile, or Quarantined — with lifetime counts of everything detected, killed, blocked, and restored, the live kernel engines and their counters, and the IPs currently blocked.</p>
+              </div>
+            </div>
+            <div class="guard-item">
+              <span class="tick" aria-hidden="true">✓</span>
+              <div>
+                <h3>AI Safety</h3>
+                <p>What your governed AI tools have done, and the behavioral score each one has earned.</p>
+              </div>
+            </div>
+            <div class="guard-item">
+              <span class="tick" aria-hidden="true">✓</span>
+              <div>
+                <h3>Tool Governance</h3>
+                <p>A live audit trail of every verdict the system hands down: allow, block, escalate, track.</p>
+              </div>
+            </div>
+            <div class="guard-item">
+              <span class="tick" aria-hidden="true">✓</span>
+              <div>
+                <h3>Developmental Governance</h3>
+                <p>Governance for development sessions and the tools they use — held to the same rules, and written into the same audit trail.</p>
+              </div>
+            </div>
+            <div class="guard-item">
+              <span class="tick" aria-hidden="true">✓</span>
+              <div>
+                <h3>Tool Approvals</h3>
+                <p>Everything waiting on a human decision sits on one page, color-coded by risk. A dangerous item can't be approved with a stray click — you have to type its name first.</p>
+              </div>
+            </div>
+            <div class="guard-item">
+              <span class="tick" aria-hidden="true">✓</span>
+              <div>
+                <h3>Kernel Judge</h3>
+                <p>The proof, graded honestly: judge-graded when the kernel coprocessor agrees with a decision, self-attested when the daemon is on its own, degraded when the judge was lost. Self-attestation is never dressed up as outside verification — and evidence from an unverified serial log is marked UNVERIFIED, because anyone who can write that log can forge it.</p>
+              </div>
+            </div>
+          </div>
+          <div class="dash-close" style="margin-top:30px;">
+            <p><strong>Yours, not theirs.</strong> The dashboard runs as root on your own machine, and the owner-only controls go through a root socket that a governed AI cannot reach. When you ask why something failed, <code>mg-why</code> masks secrets everywhere — and it never hands an AI agent raw output or kernel log lines, only the facts.</p>
+            <p>Outside attackers get the opposite view: masked identities, timing, and addresses — a convincing fake where the real system is.</p>
           </div>
         </div>
       </section>
