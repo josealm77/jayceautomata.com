@@ -553,7 +553,7 @@
           </p>
           <div class="stats">
             <div class="stat"><span class="big">0.67 s</span><span class="lbl">CPU per minute while idle (was 3.7 s before beta-40)</span></div>
-            <div class="stat"><span class="big">35.8 MB</span><span class="lbl">beta-45 download (.deb) — .rpm is 50.9 MB, tar.gz 36.8 MB</span></div>
+            <div class="stat"><span class="big">37.6 MB</span><span class="lbl">beta-45 download (.deb) — 126.5 MB installed; .rpm is 53.3 MB download, 129.1 MB installed</span></div>
             <div class="stat"><span class="big">45</span><span class="lbl">Public betas shipped, each one signed</span></div>
             <div class="stat"><span class="big">Daily</span><span class="lbl">Threat-list updates for browser and machine</span></div>
           </div>
@@ -618,14 +618,16 @@
               <h3>Download from GitHub Releases</h3>
               <p>Signed packages and verification files for the current beta:</p>
               <div class="pkg-links">
-                <a href="https://github.com/josealm77/miniguardian-releases/releases">.deb (amd64) — 35.8 MB</a>
-                <a href="https://github.com/josealm77/miniguardian-releases/releases">.rpm (x86_64) — 50.9 MB</a>
+                <a href="https://github.com/josealm77/miniguardian-releases/releases">.deb (amd64) — 37.6 MB download · 126.5 MB installed</a>
+                <a href="https://github.com/josealm77/miniguardian-releases/releases">.rpm (x86_64) — 53.3 MB download · 129.1 MB installed</a>
                 <a href="https://github.com/josealm77/miniguardian-releases/releases">tar.gz — 36.8 MB</a>
                 <a href="https://github.com/josealm77/miniguardian-releases/releases">zip — 35.4 MB</a>
                 <a href="https://github.com/josealm77/miniguardian-releases/releases">SHA256SUMS</a>
                 <a href="https://github.com/josealm77/miniguardian-releases/releases">SHA256SUMS.asc</a>
                 <a href="https://github.com/josealm77/miniguardian-releases/releases">All 40 releases →</a>
               </div>
+              <p>The packages have roughly doubled from the old ~19&nbsp;MB: releases now bundle the signed Browser Guard, the threat feeds, and the newer tools.</p>
+              <p>The Fedora .rpm downloads bigger than the .deb even though both carry nearly the same files — the .rpm uses gzip compression (older, weaker) while the .deb uses zstd (newer, tighter). Only about 2.6&nbsp;MB of the unpacked difference is small Fedora extras.</p>
               <p style="margin-bottom:10px;"><strong>Verify before you install:</strong></p>
               <pre class="verify"># Import the release key
 $ gpg --import JAYCE_RELEASE.asc
