@@ -368,7 +368,7 @@
             </div>
             <div class="hero-facts">
               <span>Current release: 0.9.1-beta-45</span>
-              <span>Released Dec 4, 2026</span>
+              <span>Released Dec 5, 2026</span>
               <span>For Linux</span>
             </div>
           </div>
@@ -469,7 +469,7 @@
             <div class="row">
               <span class="num" aria-hidden="true">4</span>
               <h3>Answers, not just alarms</h3>
-              <p><code>mg-why</code> explains why, when, and what failed — file, line, cause, and the processes involved, with secrets masked — and suggests the fix. It works in your own projects too, outside MiniGuardian, and new languages can be taught with a small text file. It's a bridge between AI and humans.</p>
+              <p><code>mg-why</code> explains why, when, and what failed — file, line, cause, and the processes involved, with secrets masked — and suggests the fix. It works in your own projects too, outside MiniGuardian, and new languages can be taught with a small text file. It's a bridge between AI and humans. New in beta-45, <code>sudo mg-netwhy &lt;site&gt;</code> answers a different question in one run: when a site won't load, it tells you whether MiniGuardian, this computer, or the network beyond it is what's stopping it.</p>
             </div>
           </div>
         </div>
@@ -481,16 +481,17 @@
           <p class="kicker">New in beta-45</p>
           <h2>Browser Guard: web protection in every browser</h2>
           <p class="section-lede">
-            After installing beta-45 and restarting your browser, Browser Guard appears in Firefox
-            (signed by Mozilla) and in Chrome, Chromium, and Brave — pinned to the toolbar and active
-            in private windows. Chrome keeps it up to date by itself. The threat lists update daily.
+            After installing beta-45 and restarting your browser, Browser Guard (version 0.10.6)
+            appears in Firefox (signed by Mozilla) and in Chrome, Chromium, and Brave — pinned to
+            the toolbar and active in private windows. Chrome keeps it up to date by itself. The
+            threat lists update daily.
           </p>
           <div class="guard-grid">
             <div class="guard-item">
               <span class="tick" aria-hidden="true">✓</span>
               <div>
                 <h3>Bad sites are refused</h3>
-                <p>Known malware, phishing, botnet, and anonymizer sites — and sites in embargoed countries — are blocked in the browser. Malware and botnet addresses are also blocked for every other program on the machine.</p>
+                <p>Known malware, phishing, botnet, and anonymizer sites — and sites in embargoed countries — are blocked in the browser. The lists draw on the HaGeZi threat intelligence feed, Feodo, and Tor, plus proxy/VPN bypass lists and an optional adult list. Malware and botnet addresses are also blocked for every other program on the machine.</p>
               </div>
             </div>
             <div class="guard-item">
@@ -524,6 +525,13 @@
             <div class="guard-item">
               <span class="tick" aria-hidden="true">✓</span>
               <div>
+                <h3>Payments are never blocked</h3>
+                <p>Payment providers — PayPal, Braintree, Stripe, Trustly, card security checks, and others — are never blocked by the site lists. A card number going to one of them is treated as a payment, not a leak, so checkout works the way it should.</p>
+              </div>
+            </div>
+            <div class="guard-item">
+              <span class="tick" aria-hidden="true">✓</span>
+              <div>
                 <h3>Sign-in still just works</h3>
                 <p>Saved passwords and normal sign-in work as before. The guard watches what leaves for other sites — not how you log in to your own accounts.</p>
               </div>
@@ -545,7 +553,7 @@
           </p>
           <div class="stats">
             <div class="stat"><span class="big">0.67 s</span><span class="lbl">CPU per minute while idle (was 3.7 s before beta-40)</span></div>
-            <div class="stat"><span class="big">~800 KB</span><span class="lbl">Daemon memory (RSS), ~19 MB installed</span></div>
+            <div class="stat"><span class="big">35.8 MB</span><span class="lbl">beta-45 download (.deb) — .rpm is 50.9 MB, tar.gz 36.8 MB</span></div>
             <div class="stat"><span class="big">45</span><span class="lbl">Public betas shipped, each one signed</span></div>
             <div class="stat"><span class="big">Daily</span><span class="lbl">Threat-list updates for browser and machine</span></div>
           </div>
@@ -610,8 +618,10 @@
               <h3>Download from GitHub Releases</h3>
               <p>Signed packages and verification files for the current beta:</p>
               <div class="pkg-links">
-                <a href="https://github.com/josealm77/miniguardian-releases/releases">.deb (amd64)</a>
-                <a href="https://github.com/josealm77/miniguardian-releases/releases">.rpm (x86_64)</a>
+                <a href="https://github.com/josealm77/miniguardian-releases/releases">.deb (amd64) — 35.8 MB</a>
+                <a href="https://github.com/josealm77/miniguardian-releases/releases">.rpm (x86_64) — 50.9 MB</a>
+                <a href="https://github.com/josealm77/miniguardian-releases/releases">tar.gz — 36.8 MB</a>
+                <a href="https://github.com/josealm77/miniguardian-releases/releases">zip — 35.4 MB</a>
                 <a href="https://github.com/josealm77/miniguardian-releases/releases">SHA256SUMS</a>
                 <a href="https://github.com/josealm77/miniguardian-releases/releases">SHA256SUMS.asc</a>
                 <a href="https://github.com/josealm77/miniguardian-releases/releases">All 40 releases →</a>
