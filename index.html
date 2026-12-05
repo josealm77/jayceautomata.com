@@ -185,6 +185,8 @@
       section.tinted { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
       h2 { font-size: clamp(1.7rem, 3.4vw, 2.3rem); font-weight: 900; line-height: 1.15; margin: 0 0 14px; letter-spacing: -0.01em; }
       .section-lede { color: var(--ink-soft); font-size: 1.08rem; max-width: 46em; margin: 0 0 34px; }
+      .purpose { font-size: 1.14rem; font-weight: 700; color: var(--ink); margin: 0 0 16px; }
+      .proof-band .purpose { color: var(--code-ink); margin-bottom: 24px; }
       .kicker { font-weight: 900; color: var(--coral); font-size: 0.92rem; margin: 0 0 8px; }
 
       /* Release strip */
@@ -193,6 +195,15 @@
       .release-band strong { font-size: 1.08rem; }
       .release-band p { margin: 0; flex: 1 1 320px; font-weight: 600; }
       .release-band a { color: #fff8ef; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 44px; padding: 6px 2px; }
+
+      /* Proof strip */
+      .proof-band { background: var(--code-bg); color: var(--code-ink); padding: 46px 0 42px; }
+      .proof-band h2 { color: var(--code-ink); font-size: clamp(1.5rem, 3vw, 2rem); margin: 0 0 26px; }
+      .proof-band h2 .warm { color: var(--sun-1); }
+      .proof-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 26px; }
+      .proof-stat .big { display: block; font-size: 2.1rem; font-weight: 900; color: var(--sun-1); line-height: 1.1; }
+      .proof-stat .lbl { display: block; margin-top: 6px; font-weight: 700; font-size: 0.94rem; color: var(--code-ink); }
+      .proof-note { margin: 0; max-width: 62em; opacity: 0.85; font-size: 0.98rem; }
 
       /* Catches */
       .catch-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 34px; }
@@ -317,7 +328,7 @@
         .hero-grid { grid-template-columns: 1fr; gap: 30px; padding-top: 42px; }
         .guard-card, .demo-tabs, .demo-note { margin-left: 0; }
         .catch-grid, .doc-links { grid-template-columns: 1fr; }
-        .stats { grid-template-columns: 1fr 1fr; }
+        .stats, .proof-stats { grid-template-columns: 1fr 1fr; }
         .guard-grid, .dl-grid, .about-grid, .shots { grid-template-columns: 1fr; }
         .row { grid-template-columns: 52px 1fr; }
         .row p { grid-column: 2; }
@@ -340,6 +351,7 @@
         </a>
         <nav class="links" aria-label="Main">
           <a href="#miniguardian">MiniGuardian</a>
+          <a href="#ai-containment">AI Containment</a>
           <a href="#browser-guard">Browser Guard</a>
           <a href="#download">Download</a>
           <a href="#docs">Docs</a>
@@ -454,7 +466,7 @@
             <div class="row">
               <span class="num" aria-hidden="true">1</span>
               <h3>AI containment</h3>
-              <p><code>mg-cli</code> runs an AI coding tool (Claude Code, opencode, and others) inside a Landlock sandbox with default-deny networking. Every file write, command, or network call that changes the system waits for a human to approve it — and the decision needs your password. Enforcement is deterministic: rules, proof-checked missions, and counters, never a language model.</p>
+              <p><code>mg-cli</code> runs an AI coding tool (Claude Code, opencode, and others) inside a Landlock sandbox with default-deny networking — and nothing that changes the system happens without a human approving it first, password and all. Containment is a discipline of its own here: <a href="#ai-containment">how AI containment works →</a></p>
             </div>
             <div class="row">
               <span class="num" aria-hidden="true">2</span>
@@ -464,12 +476,121 @@
             <div class="row">
               <span class="num" aria-hidden="true">3</span>
               <h3>Self-protection</h3>
-              <p>Sealed immutable binaries, a hash manifest, an independent antifreeze sentinel, shadow copies of critical files, and a hash-chained audit log. Sessions that gain new powers trigger an approval, and a signed session record shows launch state versus current state — so you can always see how the system got where it is.</p>
+              <p>Sealed binaries, an antifreeze sentinel, shadow copies of critical files, and a hash-chained audit log — MiniGuardian guards itself, too. Sessions that gain new powers trigger an approval, and a signed session record shows launch state versus current state. The full self-protection picture is in <a href="#defense">Defense in depth</a> below.</p>
             </div>
             <div class="row">
               <span class="num" aria-hidden="true">4</span>
               <h3>Answers, not just alarms</h3>
               <p><code>mg-why</code> explains why, when, and what failed — file, line, cause, and the processes involved, with secrets masked — and suggests the fix. It works in your own projects too, outside MiniGuardian, and new languages can be taught with a small text file. It's a bridge between AI and humans. New in beta-45, <code>sudo mg-netwhy &lt;site&gt;</code> answers a different question in one run: when a site won't load, it tells you whether MiniGuardian, this computer, or the network beyond it is what's stopping it.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tested, not just claimed -->
+      <div class="proof-band" id="proof">
+        <div class="wrap">
+          <h2>Tested, <span class="warm">not just claimed</span></h2>
+          <p class="purpose">This is to keep people and their systems safe.</p>
+          <div class="proof-stats">
+            <div class="proof-stat"><span class="big">126</span><span class="lbl">documented security features across the daemon, the kernel, and the containment layers</span></div>
+            <div class="proof-stat"><span class="big">525 of 525</span><span class="lbl">scenarios passed in the red-team campaign — every single one</span></div>
+            <div class="proof-stat"><span class="big">170 of 170</span><span class="lbl">decision-benchmark calls correct — before the attack traffic, and still 170 of 170 after it</span></div>
+            <div class="proof-stat"><span class="big">4 for 4</span><span class="lbl">attacks in the live repeat drill refused at the first step after a restart</span></div>
+          </div>
+          <p class="proof-note">The repeat drill is the test that matters most: ransomware, a rootkit, a malicious download, and cron persistence are each stopped, the daemon restarts, and each attack runs again from a different path under a different name. Every one is refused at its first step — not caught later, refused immediately.</p>
+        </div>
+      </div>
+
+      <!-- AI containment -->
+      <section id="ai-containment">
+        <div class="wrap">
+          <p class="kicker">AI containment</p>
+          <h2>The container is the trust boundary — not the AI</h2>
+          <p class="purpose">This is to keep people and their systems safe.</p>
+          <p class="section-lede">
+            A model can be tricked into retrieving a poisoned file, pasting it into its own context,
+            and following that file's instructions instead of yours. The threat isn't in the weights;
+            it's in the pipeline that feeds them. So MiniGuardian guards the pipeline.
+          </p>
+          <div class="guard-grid">
+            <div class="guard-item">
+              <span class="tick" aria-hidden="true">✓</span>
+              <div>
+                <h3>The sandbox comes first</h3>
+                <p><code class="mono">mg-cli</code> launches the AI tool inside a Landlock sandbox scoped to your workspace, with networking denied by default. The tool can read and work — it cannot wander the machine.</p>
+              </div>
+            </div>
+            <div class="guard-item">
+              <span class="tick" aria-hidden="true">✓</span>
+              <div>
+                <h3>A human approves every change</h3>
+                <p>Every file write, command, or network call that would change the system stops and waits for a person to approve it — and approving takes your password, so the AI can't approve its own requests. Deny it, and the action doesn't happen.</p>
+              </div>
+            </div>
+            <div class="guard-item">
+              <span class="tick" aria-hidden="true">✓</span>
+              <div>
+                <h3>A prompt guard reads every line</h3>
+                <p>Before a line ever reaches the tool, a prompt guard checks it for injection — instructions smuggled into files, web pages, or tool output, trying to turn the AI against you.</p>
+              </div>
+            </div>
+            <div class="guard-item">
+              <span class="tick" aria-hidden="true">✓</span>
+              <div>
+                <h3>Five defenses guard its memory</h3>
+                <p>Poisoned memory is the quiet attack: plant instructions today and the AI follows them next week. Five deterministic defenses watch the retrieval corpus it pulls from, its context window, the summaries it compresses conversations into, injections that only fire when retrieved, and anything trying to persist across sessions.</p>
+              </div>
+            </div>
+            <div class="guard-item">
+              <span class="tick" aria-hidden="true">✓</span>
+              <div>
+                <h3>Deterministic — never an LLM judge</h3>
+                <p>No language model decides whether another language model behaved. Enforcement runs on rules, proof-checked missions, and counters: the same situation gets the same verdict every time, and the verdict can be explained.</p>
+              </div>
+            </div>
+            <div class="guard-item">
+              <span class="tick" aria-hidden="true">✓</span>
+              <div>
+                <h3>Blocked commands get decoys</h3>
+                <p>New in beta-43: when a command is blocked, the tool receives a decoy response generated from a seed unique to your machine. No two installs present the same decoy world, so a blocked AI can't map the wall by comparing notes with another copy.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Defense in depth -->
+      <section class="tinted" id="defense">
+        <div class="wrap">
+          <p class="kicker">Defense in depth</p>
+          <h2>Layers, immunity, and a second opinion from the kernel</h2>
+          <p class="purpose">This is to keep people and their systems safe.</p>
+          <p class="section-lede">
+            No single mechanism carries MiniGuardian. Protection is stacked in layers, attacks it
+            survives become permanent immunity, it defends its own code as fiercely as yours — and
+            an independent kernel judge checks its decisions.
+          </p>
+          <div class="rows">
+            <div class="row">
+              <span class="num" aria-hidden="true">1</span>
+              <h3>Seven layers deep</h3>
+              <p>Hardening, detection, enforcement, deception, trust, integrity and recovery, and kernel proof — independent layers, stacked so that if one is ever bypassed, the others are still standing. Defense in depth, not a single wall.</p>
+            </div>
+            <div class="row">
+              <span class="num" aria-hidden="true">2</span>
+              <h3>Attack immunity</h3>
+              <p>An attack MiniGuardian stops once is refused at its first step the next time — after a restart, and even if it returns under a new name or from a new path, because immunity is matched by what the attack is, never by what it's called. Every stopped attack makes the next one cheaper to stop.</p>
+            </div>
+            <div class="row">
+              <span class="num" aria-hidden="true">3</span>
+              <h3>It protects itself</h3>
+              <p>The daemon's binaries are sealed and immutable, checked against a hash manifest on a timer. An independent antifreeze sentinel revives it if something tries to freeze it. Shadow copies of critical system files restore themselves on tamper, and every verdict lands in a hash-chained audit log — change one entry and the chain breaks.</p>
+            </div>
+            <div class="row">
+              <span class="num" aria-hidden="true">4</span>
+              <h3>The kernel judge</h3>
+              <p>An independent copy of the decision engines runs in its own small virtual machine, and it must agree with the daemon's decisions. If the judge disagrees — or vanishes — the daemon treats that as an attack on itself and locks down rather than run unchecked.</p>
             </div>
           </div>
         </div>
@@ -743,6 +864,7 @@ $ sha256sum -c SHA256SUMS</pre>
             <h4>Navigation</h4>
             <ul>
               <li><a href="#miniguardian">MiniGuardian</a></li>
+              <li><a href="#ai-containment">AI Containment</a></li>
               <li><a href="#browser-guard">Browser Guard</a></li>
               <li><a href="#download">Download</a></li>
               <li><a href="#docs">Docs</a></li>
