@@ -472,8 +472,7 @@
             <h1>We keep you and your <span class="warm">information safe.</span></h1>
             <p class="lede">
               MiniGuardian is a Linux host-security daemon built on the deterministic Jayce kernel.
-              It contains AI tools, watches over your system, and — new in beta-45 — guards your
-              browser, asking you first before your data goes anywhere it shouldn't.
+              It contains AI tools, watches over your system, and guards your browser, asking you first before your data goes anywhere it shouldn't.
             </p>
             <div class="hero-ctas">
               <a class="btn btn-primary" href="https://github.com/josealm77/miniguardian-releases/releases">Get MiniGuardian — free beta</a>
@@ -481,8 +480,8 @@
               <button type="button" class="btn btn-ghost" id="letterOpen">A letter from Jose</button>
             </div>
             <div class="hero-facts">
-              <span>Current release: 0.9.1-beta-45</span>
-              <span>Released Dec 5, 2026</span>
+              <span>Current release: 0.9.1-beta-46</span>
+              <span>Released Dec 7, 2026</span>
               <span>For Linux</span>
             </div>
             <p class="beta-note">
@@ -515,8 +514,8 @@
       <!-- Release band -->
       <div class="release-band">
         <div class="wrap">
-          <strong>New in beta-45</strong>
-          <p>Browser Guard for Firefox, Chrome, Chromium &amp; Brave — plus threat lists that protect the whole machine, not just the browser.</p>
+          <strong>New in beta-46</strong>
+          <p>Safer installs: the package refuses to take over a machine sealed from a source build, and if an install or upgrade fails after protection was lowered, protection is restored — resealed and restarted. The new <code>mg-watchdog</code> checks every 2 minutes: it alerts once if the daemon and the sentinel are both stopped, and restores protection that an unfinished package install left lowered — it never restarts a stop you made. Browser Guard 0.10.7 arrives for Chrome, Chromium &amp; Brave; Firefox stays on 0.10.6 until Mozilla finishes reviewing 0.10.7.</p>
           <a href="https://github.com/josealm77/miniguardian-releases/blob/main/CHANGELOG.md">Read the changelog →</a>
         </div>
       </div>
@@ -798,11 +797,12 @@
       <!-- Browser Guard -->
       <section id="browser-guard">
         <div class="wrap">
-          <p class="kicker">New in beta-45</p>
+          <p class="kicker">Browser Guard</p>
           <h2>Browser Guard: web protection in every browser</h2>
           <p class="section-lede">
-            After installing beta-45 and restarting your browser, Browser Guard (version 0.10.6)
-            appears in Firefox (signed by Mozilla) and in Chrome, Chromium, and Brave — pinned to
+            After installing beta-46 and restarting your browser, Browser Guard appears in
+            Firefox (version 0.10.6, signed by Mozilla — Firefox stays on 0.10.6 until Mozilla
+            finishes reviewing 0.10.7) and in Chrome, Chromium, and Brave (version 0.10.7) — pinned to
             the toolbar and active in private windows. Chrome keeps it up to date by itself. The
             threat lists update daily.
           </p>
@@ -839,7 +839,7 @@
               <span class="tick" aria-hidden="true">✓</span>
               <div>
                 <h3>Optional strict modes</h3>
-                <p>Off by default: strict data mode asks about any card number, SSN, or source code leaving a page, even ones you didn't type (<code class="mono">sudo mg-browser-policies strict on</code>), and adult-site blocking (<code class="mono">sudo mg-browser-policies adult on</code>).</p>
+                <p>Off by default: strict data mode asks about any card number, SSN, or source code leaving a page, even ones you didn't type — and when a page sent a card number by itself, the question says you did not type it and explains what Deny does (<code class="mono">sudo mg-browser-policies strict on</code>), and adult-site blocking (<code class="mono">sudo mg-browser-policies adult on</code>).</p>
               </div>
             </div>
             <div class="guard-item">
@@ -873,8 +873,8 @@
           </p>
           <div class="stats">
             <div class="stat"><span class="big">0.67 s</span><span class="lbl">CPU per minute while idle (was 3.7 s before beta-40)</span></div>
-            <div class="stat"><span class="big">37.6 MB</span><span class="lbl">beta-45 download (.deb) — 126.5 MB installed; .rpm is 53.3 MB download, 129.1 MB installed</span></div>
-            <div class="stat"><span class="big">45</span><span class="lbl">Public betas shipped, each one signed</span></div>
+            <div class="stat"><span class="big">37.6 MB</span><span class="lbl">beta-46 download (.deb); .rpm is 53.3 MB download</span></div>
+            <div class="stat"><span class="big">46</span><span class="lbl">Public betas shipped, each one signed</span></div>
             <div class="stat"><span class="big">Daily</span><span class="lbl">Threat-list updates for browser and machine</span></div>
           </div>
         </div>
@@ -928,13 +928,13 @@
       <section class="tinted" id="download">
         <div class="wrap">
           <p class="kicker">Download</p>
-          <h2>Get MiniGuardian 0.9.1-beta-45</h2>
+          <h2>Get MiniGuardian 0.9.1-beta-46</h2>
           <p class="section-lede">
             Downloads now live on GitHub Releases, where every beta is published and signed — the old
             download bucket has been retired. Grab the package for your system, verify it, install it.
           </p>
           <p class="beta-note download-note">
-            <strong>Beta disclaimer:</strong> MiniGuardian 0.9.1-beta-45 is pre-release software
+            <strong>Beta disclaimer:</strong> MiniGuardian 0.9.1-beta-46 is pre-release software
             still in development. Features and behavior may change between releases, and bugs are
             possible — please keep your usual backups and read the release notes before installing
             or updating.
@@ -944,16 +944,16 @@
               <h3>Download from GitHub Releases</h3>
               <p>Signed packages and verification files for the current beta:</p>
               <div class="pkg-links">
-                <a href="https://github.com/josealm77/miniguardian-releases/releases">.deb (amd64) — 37.6 MB download · 126.5 MB installed</a>
-                <a href="https://github.com/josealm77/miniguardian-releases/releases">.rpm (x86_64) — 53.3 MB download · 129.1 MB installed</a>
-                <a href="https://github.com/josealm77/miniguardian-releases/releases">tar.gz — 36.8 MB</a>
-                <a href="https://github.com/josealm77/miniguardian-releases/releases">zip — 35.4 MB</a>
+                <a href="https://github.com/josealm77/miniguardian-releases/releases">.deb (amd64) — 37.6 MB download</a>
+                <a href="https://github.com/josealm77/miniguardian-releases/releases">.rpm (x86_64) — 53.3 MB download</a>
+                <a href="https://github.com/josealm77/miniguardian-releases/releases">tar.gz</a>
+                <a href="https://github.com/josealm77/miniguardian-releases/releases">zip</a>
                 <a href="https://github.com/josealm77/miniguardian-releases/releases">SHA256SUMS</a>
                 <a href="https://github.com/josealm77/miniguardian-releases/releases">SHA256SUMS.asc</a>
                 <a href="https://github.com/josealm77/miniguardian-releases/releases">All 40 releases →</a>
               </div>
               <p>The packages have roughly doubled from the old ~19&nbsp;MB: releases now bundle the signed Browser Guard, the threat feeds, and the newer tools.</p>
-              <p>The Fedora .rpm downloads bigger than the .deb even though both carry nearly the same files — the .rpm uses gzip compression (older, weaker) while the .deb uses zstd (newer, tighter). Only about 2.6&nbsp;MB of the unpacked difference is small Fedora extras.</p>
+              <p>The Fedora .rpm downloads bigger than the .deb even though both carry nearly the same files — the .rpm uses gzip compression (older, weaker) while the .deb uses zstd (newer, tighter).</p>
               <p style="margin-bottom:10px;"><strong>Verify before you install:</strong></p>
               <pre class="verify"># Import the release key
 $ gpg --import JAYCE_RELEASE.asc
@@ -1001,7 +1001,7 @@ $ sha256sum -c SHA256SUMS</pre>
             <a class="doc-link" href="https://github.com/josealm77/miniguardian-releases/blob/main/CHANGELOG.md">
               <span class="arrow" aria-hidden="true">→</span>
               <h3>Changelog</h3>
-              <p>Every notable user-facing change, by beta release — from the first betas to beta-45's Browser Guard.</p>
+              <p>Every notable user-facing change, by beta release — from the first betas to beta-46.</p>
             </a>
             <a class="doc-link" href="https://github.com/josealm77/miniguardian-releases/releases">
               <span class="arrow" aria-hidden="true">→</span>
@@ -1027,7 +1027,7 @@ $ sha256sum -c SHA256SUMS</pre>
               </p>
               <p style="color:var(--ink-soft); margin:0;">
                 The company is founded and built by Jose Almendarez in Thief River Falls, Minnesota —
-                an independent, self-funded research effort, years in the making, now on its 45th
+                an independent, self-funded research effort, years in the making, now on its 46th
                 public beta.
               </p>
             </div>
@@ -1046,7 +1046,7 @@ $ sha256sum -c SHA256SUMS</pre>
         <div class="wrap">
           <p class="big-line">We keep you and your information safe.</p>
           <p>Install the free beta, restart your browser, and the next time a site tries to quietly send your data to a tracker — you'll be asked first.</p>
-          <a class="btn btn-primary" href="https://github.com/josealm77/miniguardian-releases/releases">Download MiniGuardian beta-45</a>
+          <a class="btn btn-primary" href="https://github.com/josealm77/miniguardian-releases/releases">Download MiniGuardian beta-46</a>
         </div>
       </div>
     </main>
@@ -1091,7 +1091,7 @@ $ sha256sum -c SHA256SUMS</pre>
         <div class="foot-base">
           <span>© 2026 Jayce Automata Research LLC</span>
           <span>Founded by Jose Almendarez</span>
-          <span>MiniGuardian 0.9.1-beta-45</span>
+          <span>MiniGuardian 0.9.1-beta-46</span>
         </div>
       </div>
     </footer>
