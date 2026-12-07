@@ -135,6 +135,14 @@
       .hero-facts { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 0.93rem; font-weight: 700; color: var(--muted); }
       .hero-facts span::before { content: "●"; color: var(--amber); font-size: 0.6rem; margin-right: 7px; vertical-align: 2px; }
       .hero-facts span:first-child::before { content: ""; margin: 0; }
+      .beta-note {
+        margin: 22px 0 0; max-width: 36em;
+        background: var(--amber-soft); border: 1px solid var(--line-strong);
+        border-radius: 12px; padding: 14px 16px;
+        color: var(--ink-soft); font-size: 0.95rem; line-height: 1.55;
+      }
+      .beta-note strong { color: var(--coral-deep); }
+      .beta-note.download-note { margin: 0 0 26px; max-width: none; }
 
       /* Guard demo */
       .demo-zone { position: relative; padding: 26px 10px 8px; }
@@ -477,6 +485,12 @@
               <span>Released Dec 5, 2026</span>
               <span>For Linux</span>
             </div>
+            <p class="beta-note">
+              <strong>Beta software:</strong> MiniGuardian is still in beta development. It is
+              actively tested and improving with each release, but features and behavior may
+              change, and bugs are possible. Please keep your usual backups and check the
+              release notes before updating.
+            </p>
           </div>
           <div class="demo-zone">
             <div class="sun" aria-hidden="true"></div>
@@ -918,6 +932,12 @@
           <p class="section-lede">
             Downloads now live on GitHub Releases, where every beta is published and signed — the old
             download bucket has been retired. Grab the package for your system, verify it, install it.
+          </p>
+          <p class="beta-note download-note">
+            <strong>Beta disclaimer:</strong> MiniGuardian 0.9.1-beta-45 is pre-release software
+            still in development. Features and behavior may change between releases, and bugs are
+            possible — please keep your usual backups and read the release notes before installing
+            or updating.
           </p>
           <div class="dl-grid">
             <div class="dl-box">
