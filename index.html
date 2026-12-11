@@ -132,6 +132,13 @@
       .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line-strong); }
       .btn-ghost:hover { border-color: var(--coral); color: var(--coral-deep); }
       .btn-small { min-height: 44px; padding: 9px 18px; font-size: 0.95rem; }
+      .btn-donate {
+        display: flex; width: 100%; min-height: 58px; padding: 15px 32px;
+        font-size: 1.15rem; font-weight: 900; letter-spacing: 0.01em;
+        color: #fff8ef; background: linear-gradient(90deg, #c7431f, #b23a5b);
+        border-color: #8f2f1a; box-shadow: 0 8px 20px rgba(183, 58, 64, 0.35);
+      }
+      .btn-donate:hover { background: linear-gradient(90deg, #a93a1a, #982f4d); color: #fff8ef; }
 
       /* Hero */
       .hero { background: var(--bg-warm); border-bottom: 1px solid var(--line); overflow: hidden; }
@@ -213,6 +220,7 @@
       .release-band .wrap { display: flex; flex-wrap: wrap; gap: 14px 30px; align-items: center; padding-top: 20px; padding-bottom: 20px; }
       .release-band strong { font-size: 1.08rem; }
       .release-band p { margin: 0; flex: 1 1 320px; font-weight: 600; }
+      .release-band .wrap + .wrap { border-top: 1px solid rgba(255, 248, 239, 0.45); }
       .release-band a { color: #fff8ef; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 44px; padding: 6px 2px; }
 
       /* Proof strip */
@@ -494,8 +502,8 @@
               <button type="button" class="btn btn-ghost" id="letterOpen">A letter from Jose</button>
             </div>
             <div class="hero-facts">
-              <span>Current release: 0.9.1-beta-48</span>
-              <span>Released Dec 9, 2026</span>
+              <span>Current release: 0.9.1-beta-49</span>
+              <span>Released Dec 11, 2026</span>
               <span>For Linux</span>
             </div>
             <p class="beta-note">
@@ -527,6 +535,10 @@
 
       <!-- Release band -->
       <div class="release-band">
+        <div class="wrap">
+          <strong>New in beta-49</strong>
+          <p>Browser Guard 0.10.9: leak stops now show as a small corner notice, and leak questions wait in a sidebar instead of opening tabs. New options include Always block, trusted payment companies (card numbers only), and Block automatically. JCE segments are never stored bigger than their records.</p>
+        </div>
         <div class="wrap">
           <strong>New in beta-48</strong>
           <p>Security fixes: package installs are sealed again — installs from beta-43 through beta-47 ran unsealed, and upgrading seals them. The download guard never acts through symlinks, governed agents reach only listed Unix sockets, and agent-written Claude settings can't redirect Claude. Fetch tools use web-only URLs with checked redirects — no request smuggling, no headless Chromium. The session hub and hook bridge no longer fail open, and deploy.sh never builds as root.</p>
@@ -814,8 +826,8 @@
           <p class="kicker">Browser Guard</p>
           <h2>Browser Guard: web protection in every browser</h2>
           <p class="section-lede">
-            After installing beta-48 and restarting your browser, Browser Guard appears in
-            Firefox, Chrome, Chromium, and Brave (version 0.10.8, signed by Mozilla) — pinned to
+            After installing beta-49 and restarting your browser, Browser Guard appears in
+            Firefox, Chrome, Chromium, and Brave (version 0.10.9, signed by Mozilla) — pinned to
             the toolbar and active in private windows. Chrome keeps it up to date by itself. The
             threat lists update daily.
           </p>
@@ -886,8 +898,8 @@
           </p>
           <div class="stats">
             <div class="stat"><span class="big">0.67 s</span><span class="lbl">CPU per minute while idle (was 3.7 s before beta-40)</span></div>
-            <div class="stat"><span class="big">35.9 MB</span><span class="lbl">beta-48 download (.deb); .rpm is 50.9 MB download</span></div>
-            <div class="stat"><span class="big">48</span><span class="lbl">Public betas shipped, each one signed</span></div>
+            <div class="stat"><span class="big">35.9 MB</span><span class="lbl">beta-49 download (.deb); .rpm is 51.0 MB download</span></div>
+            <div class="stat"><span class="big">49</span><span class="lbl">Public betas shipped, each one signed</span></div>
             <div class="stat"><span class="big">Daily</span><span class="lbl">Threat-list updates for browser and machine</span></div>
           </div>
         </div>
@@ -941,13 +953,13 @@
       <section class="tinted" id="download">
         <div class="wrap">
           <p class="kicker">Download</p>
-          <h2>Get MiniGuardian 0.9.1-beta-48</h2>
+          <h2>Get MiniGuardian 0.9.1-beta-49</h2>
           <p class="section-lede">
             Downloads now live on GitHub Releases, where every beta is published and signed — the old
             download bucket has been retired. Grab the package for your system, verify it, install it.
           </p>
           <p class="beta-note download-note">
-            <strong>Beta disclaimer:</strong> MiniGuardian 0.9.1-beta-48 is pre-release software
+            <strong>Beta disclaimer:</strong> MiniGuardian 0.9.1-beta-49 is pre-release software
             still in development. Features and behavior may change between releases, and bugs are
             possible — please keep your usual backups and read the release notes before installing
             or updating.
@@ -958,7 +970,7 @@
               <p>Signed packages and verification files for the current beta:</p>
               <div class="pkg-links">
                 <a href="https://github.com/josealm77/miniguardian-releases/releases">.deb (amd64) — 35.9 MB download</a>
-                <a href="https://github.com/josealm77/miniguardian-releases/releases">.rpm (x86_64) — 50.9 MB download</a>
+                <a href="https://github.com/josealm77/miniguardian-releases/releases">.rpm (x86_64) — 51.0 MB download</a>
                 <a href="https://github.com/josealm77/miniguardian-releases/releases">tar.gz</a>
                 <a href="https://github.com/josealm77/miniguardian-releases/releases">zip</a>
                 <a href="https://github.com/josealm77/miniguardian-releases/releases">SHA256SUMS</a>
@@ -1014,7 +1026,7 @@ $ sha256sum -c SHA256SUMS</pre>
             <a class="doc-link" href="https://github.com/josealm77/miniguardian-releases/blob/main/CHANGELOG.md">
               <span class="arrow" aria-hidden="true">→</span>
               <h3>Changelog</h3>
-              <p>Every notable user-facing change, by beta release — from the first betas to beta-48.</p>
+              <p>Every notable user-facing change, by beta release — from the first betas to beta-49.</p>
             </a>
             <a class="doc-link" href="https://github.com/josealm77/miniguardian-releases/releases">
               <span class="arrow" aria-hidden="true">→</span>
@@ -1040,14 +1052,14 @@ $ sha256sum -c SHA256SUMS</pre>
               </p>
               <p style="color:var(--ink-soft); margin:0;">
                 The company is founded and built by Jose Almendarez in Thief River Falls, Minnesota —
-                an independent, self-funded research effort, years in the making, now on its 48th
+                an independent, self-funded research effort, years in the making, now on its 49th
                 public beta.
               </p>
             </div>
             <div class="about-card" id="support">
               <h3>Support the research</h3>
               <p>MiniGuardian is free. Donations go straight into the work — development, testing, and the road to the Master Console. You choose the amount; every bit helps.</p>
-              <p style="margin-bottom:14px;"><a class="btn btn-primary btn-small" href="https://donate.stripe.com/dRm3cuejX82l53I0288EM00">Donate</a></p>
+              <p style="margin-bottom:14px;"><a class="btn btn-donate" href="https://donate.stripe.com/dRm3cuejX82l53I0288EM00">Donate</a></p>
               <p><a href="https://github.com/josealm77/miniguardian-releases"><strong>Public Beta Releases on GitHub →</strong></a></p>
             </div>
           </div>
@@ -1059,7 +1071,7 @@ $ sha256sum -c SHA256SUMS</pre>
         <div class="wrap">
           <p class="big-line">We keep you and your information safe.</p>
           <p>Install the free beta, restart your browser, and the next time a site tries to quietly send your data to a tracker — you'll be asked first.</p>
-          <a class="btn btn-primary" href="https://github.com/josealm77/miniguardian-releases/releases">Download MiniGuardian beta-48</a>
+          <a class="btn btn-primary" href="https://github.com/josealm77/miniguardian-releases/releases">Download MiniGuardian beta-49</a>
         </div>
       </div>
     </main>
@@ -1105,7 +1117,7 @@ $ sha256sum -c SHA256SUMS</pre>
         <div class="foot-base">
           <span>© 2026 Jayce Automata Research LLC</span>
           <span>Founded by Jose Almendarez</span>
-          <span>MiniGuardian 0.9.1-beta-48</span>
+          <span>MiniGuardian 0.9.1-beta-49</span>
         </div>
       </div>
     </footer>
