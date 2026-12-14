@@ -4,17 +4,17 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="Jayce Automata Research — MiniGuardian, a Linux host-security daemon on a deterministic kernel. We keep you and your information safe." />
+    <meta name="description" content="Jayce Automata Research — MiniGuardian 0.9.1-beta-50, a guardian class security system on a deterministic kernel. 50 betas in. We keep you and your information safe." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://jayceautomata.com/" />
     <meta property="og:title" content="Jayce Automata Research — MiniGuardian" />
-    <meta property="og:description" content="MiniGuardian, a Linux host-security daemon on a deterministic kernel. We keep you and your information safe." />
+    <meta property="og:description" content="MiniGuardian 0.9.1-beta-50 — 50 betas in, a guardian class security system on a deterministic kernel. We keep you and your information safe." />
     <meta property="og:image" content="https://jayceautomata.com/og-image.jpg" />
     <meta property="og:image:width" content="1024" />
     <meta property="og:image:height" content="1024" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="Jayce Automata Research — MiniGuardian" />
-    <meta name="twitter:description" content="MiniGuardian, a Linux host-security daemon on a deterministic kernel. We keep you and your information safe." />
+    <meta name="twitter:description" content="MiniGuardian 0.9.1-beta-50 — 50 betas in, a guardian class security system on a deterministic kernel. We keep you and your information safe." />
     <meta name="twitter:image" content="https://jayceautomata.com/og-image.jpg" />
     <link rel="icon" href="data:," />
     <title>Jayce Automata Research — MiniGuardian</title>
@@ -146,9 +146,26 @@
         display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 44px; align-items: center;
         padding-top: 56px; padding-bottom: 60px;
       }
+      .milestone-badge {
+        display: inline-flex; align-items: center; gap: 9px; flex-wrap: wrap;
+        margin: 0 0 20px; padding: 8px 16px 8px 10px; border-radius: 999px;
+        background: var(--surface); border: 2px solid var(--coral);
+        color: var(--coral-deep); font-weight: 900; font-size: 0.98rem; line-height: 1.3;
+        box-shadow: var(--shadow);
+      }
+      .milestone-badge .fifty {
+        display: inline-grid; place-items: center; width: 38px; height: 38px; flex: none;
+        border-radius: 50%; color: #fff8ef; font-size: 1.05rem;
+        background: linear-gradient(150deg, var(--sun-1), var(--sun-2) 55%, var(--sun-3));
+      }
       .hero h1 { font-size: clamp(2.3rem, 5.2vw, 3.6rem); line-height: 1.08; font-weight: 900; margin: 0 0 18px; letter-spacing: -0.01em; }
       .hero h1 .warm { color: var(--coral); }
-      .hero p.lede { font-size: 1.18rem; color: var(--ink-soft); margin: 0 0 26px; max-width: 34em; }
+      .hero p.lede { font-size: 1.18rem; color: var(--ink-soft); margin: 0 0 16px; max-width: 34em; }
+      .hero p.state-driven {
+        font-size: 1.05rem; font-weight: 800; color: var(--ink);
+        margin: 0 0 26px; max-width: 34em;
+        padding-left: 16px; border-left: 4px solid var(--coral);
+      }
       .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
       .hero-facts { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 0.93rem; font-weight: 700; color: var(--muted); }
       .hero-facts span::before { content: "●"; color: var(--amber); font-size: 0.6rem; margin-right: 7px; vertical-align: 2px; }
@@ -222,6 +239,21 @@
       .release-band p { margin: 0; flex: 1 1 320px; font-weight: 600; }
       .release-band .wrap + .wrap { border-top: 1px solid rgba(255, 248, 239, 0.45); }
       .release-band a { color: #fff8ef; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 44px; padding: 6px 2px; }
+      .release-band .milestone-wrap { padding-top: 30px; padding-bottom: 30px; align-items: flex-start; }
+      .release-band .milestone-head { flex: 1 1 100%; }
+      .release-band .milestone-head strong { font-size: clamp(1.5rem, 3.4vw, 2.1rem); line-height: 1.15; display: block; }
+      .release-band .milestone-head p { margin-top: 8px; font-size: 1.05rem; max-width: 52em; }
+      .milestone-list {
+        flex: 1 1 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 34px;
+        margin: 6px 0 0; padding: 0; list-style: none;
+      }
+      .milestone-list li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; font-weight: 600; line-height: 1.5; }
+      .milestone-list .tick {
+        width: 24px; height: 24px; border-radius: 50%; margin-top: 2px;
+        background: rgba(255, 248, 239, 0.28); color: #fff8ef;
+        display: grid; place-items: center; font-weight: 900; font-size: 0.85rem;
+      }
+      .milestone-list strong { font-size: 1rem; }
 
       /* Proof strip */
       .proof-band { background: var(--code-bg); color: var(--code-ink); padding: 46px 0 42px; }
@@ -447,7 +479,7 @@
         header.site { position: static; }
         .hero-grid { grid-template-columns: 1fr; gap: 30px; padding-top: 42px; }
         .guard-card, .demo-tabs, .demo-note { margin-left: 0; }
-        .catch-grid, .doc-links { grid-template-columns: 1fr; }
+        .catch-grid, .doc-links, .milestone-list { grid-template-columns: 1fr; }
         .stats, .proof-stats { grid-template-columns: 1fr 1fr; }
         .guard-grid, .dl-grid, .about-grid, .shots { grid-template-columns: 1fr; }
         .row { grid-template-columns: 52px 1fr; }
@@ -482,7 +514,7 @@
           <a href="#about">About</a>
           <a href="#support">Support</a>
         </nav>
-        <a class="btn btn-primary btn-small" href="https://github.com/josealm77/miniguardian-releases/releases">Download Free</a>
+        <a class="btn btn-primary btn-small" href="https://github.com/josealm77/miniguardian-releases/releases/tag/v0.9.1-beta-50">Download Free</a>
       </div>
     </header>
 
@@ -491,19 +523,23 @@
       <div class="hero">
         <div class="wrap hero-grid">
           <div>
+            <p class="milestone-badge"><span class="fifty" aria-hidden="true">50</span> 50 betas in — a guardian class system</p>
             <h1>We keep you and your <span class="warm">information safe.</span></h1>
             <p class="lede">
-              MiniGuardian is a Linux host-security daemon built on the deterministic Jayce kernel.
-              It contains AI tools, watches over your system, and guards your browser, asking you first before your data goes anywhere it shouldn't.
+              MiniGuardian is a smart, reactive, all-in-one security system with its own immune system. It protects the computer, its network, its software, the robots it drives and the AI agents it runs. It learns from every attack, and every decision it makes can be seen, explained and audited.
+            </p>
+            <p class="state-driven">
+              It runs on state-driven intelligence, not AI — because of this, the system cannot be manipulated, coerced, convinced, or reasoned with.
             </p>
             <div class="hero-ctas">
-              <a class="btn btn-primary" href="https://github.com/josealm77/miniguardian-releases/releases">Get MiniGuardian — free beta</a>
+              <a class="btn btn-primary" href="https://github.com/josealm77/miniguardian-releases/releases/tag/v0.9.1-beta-50">Get MiniGuardian beta-50 — free</a>
               <a class="btn btn-ghost" href="https://github.com/josealm77/miniguardian-releases">Read the docs on GitHub</a>
               <button type="button" class="btn btn-ghost" id="letterOpen">A letter from Jose</button>
             </div>
             <div class="hero-facts">
-              <span>Current release: 0.9.1-beta-49</span>
-              <span>Released Dec 11, 2026</span>
+              <span>Current release: 0.9.1-beta-50</span>
+              <span>Released Dec 14, 2026</span>
+              <span>50 betas in — a guardian class system</span>
               <span>For Linux</span>
             </div>
             <p class="beta-note">
@@ -535,6 +571,20 @@
 
       <!-- Release band -->
       <div class="release-band">
+        <div class="wrap milestone-wrap">
+          <div class="milestone-head">
+            <strong>New in beta-50 — 50 betas in, a guardian class system</strong>
+            <p>Fifty public betas in, MiniGuardian is now sturdy enough to be called what it was built to be: a guardian class system. This milestone release widens the guard around AI tools and the pages they read — and closes the last ways an AI could talk its way past you.</p>
+          </div>
+          <ul class="milestone-list">
+            <li><span class="tick" aria-hidden="true">✓</span><span><strong>A page scanner for pages AI tools read.</strong> Hidden commands tucked into a page's structure are caught before the AI acts on them.</span></li>
+            <li><span class="tick" aria-hidden="true">✓</span><span><strong>Browser Guard 0.11.0.</strong> The page scan now runs right in your browser, and webmail is covered too.</span></li>
+            <li><span class="tick" aria-hidden="true">✓</span><span><strong>Any AI editor, protected.</strong> mg-cli hooks can now guard whichever AI editor you use.</span></li>
+            <li><span class="tick" aria-hidden="true">✓</span><span><strong>Automatic network fetch switch.</strong> Fetching from the network turns on only when it's needed, and off again when it isn't.</span></li>
+            <li><span class="tick" aria-hidden="true">✓</span><span><strong>No self-approval.</strong> An AI can no longer approve its own request — a person always makes that call.</span></li>
+            <li><span class="tick" aria-hidden="true">✓</span><span><strong>License v1.2.</strong> The civilian-use license is updated to version 1.2 with this release.</span></li>
+          </ul>
+        </div>
         <div class="wrap">
           <strong>New in beta-49</strong>
           <p>Browser Guard 0.10.9: leak stops now show as a small corner notice, and leak questions wait in a sidebar instead of opening tabs. New options include Always block, trusted payment companies (card numbers only), and Block automatically. JCE segments are never stored bigger than their records.</p>
@@ -826,8 +876,8 @@
           <p class="kicker">Browser Guard</p>
           <h2>Browser Guard: web protection in every browser</h2>
           <p class="section-lede">
-            After installing beta-49 and restarting your browser, Browser Guard appears in
-            Firefox, Chrome, Chromium, and Brave (version 0.10.9, signed by Mozilla) — pinned to
+            After installing beta-50 and restarting your browser, Browser Guard appears in
+            Firefox, Chrome, Chromium, and Brave (version 0.11.0, signed by Mozilla) — pinned to
             the toolbar and active in private windows. Chrome keeps it up to date by itself. The
             threat lists update daily.
           </p>
@@ -877,6 +927,13 @@
             <div class="guard-item">
               <span class="tick" aria-hidden="true">✓</span>
               <div>
+                <h3>Pages and webmail are scanned</h3>
+                <p>New in Browser Guard 0.11.0: pages are scanned in the browser for hidden commands aimed at AI tools, and webmail is covered — so a poisoned page or message gets caught before an AI ever acts on it.</p>
+              </div>
+            </div>
+            <div class="guard-item">
+              <span class="tick" aria-hidden="true">✓</span>
+              <div>
                 <h3>Sign-in still just works</h3>
                 <p>Saved passwords and normal sign-in work as before. The guard watches what leaves for other sites — not how you log in to your own accounts.</p>
               </div>
@@ -898,8 +955,8 @@
           </p>
           <div class="stats">
             <div class="stat"><span class="big">0.67 s</span><span class="lbl">CPU per minute while idle (was 3.7 s before beta-40)</span></div>
-            <div class="stat"><span class="big">35.9 MB</span><span class="lbl">beta-49 download (.deb); .rpm is 51.0 MB download</span></div>
-            <div class="stat"><span class="big">49</span><span class="lbl">Public betas shipped, each one signed</span></div>
+            <div class="stat"><span class="big">36.2 MB</span><span class="lbl">beta-50 download (.deb); .rpm is 51.3 MB download</span></div>
+            <div class="stat"><span class="big">50</span><span class="lbl">Public betas shipped, each one signed — a guardian class system</span></div>
             <div class="stat"><span class="big">Daily</span><span class="lbl">Threat-list updates for browser and machine</span></div>
           </div>
         </div>
@@ -953,13 +1010,13 @@
       <section class="tinted" id="download">
         <div class="wrap">
           <p class="kicker">Download</p>
-          <h2>Get MiniGuardian 0.9.1-beta-49</h2>
+          <h2>Get MiniGuardian 0.9.1-beta-50</h2>
           <p class="section-lede">
             Downloads now live on GitHub Releases, where every beta is published and signed — the old
             download bucket has been retired. Grab the package for your system, verify it, install it.
           </p>
           <p class="beta-note download-note">
-            <strong>Beta disclaimer:</strong> MiniGuardian 0.9.1-beta-49 is pre-release software
+            <strong>Beta disclaimer:</strong> MiniGuardian 0.9.1-beta-50 is pre-release software
             still in development. Features and behavior may change between releases, and bugs are
             possible — please keep your usual backups and read the release notes before installing
             or updating.
@@ -969,13 +1026,13 @@
               <h3>Download from GitHub Releases</h3>
               <p>Signed packages and verification files for the current beta:</p>
               <div class="pkg-links">
-                <a href="https://github.com/josealm77/miniguardian-releases/releases">.deb (amd64) — 35.9 MB download</a>
-                <a href="https://github.com/josealm77/miniguardian-releases/releases">.rpm (x86_64) — 51.0 MB download</a>
-                <a href="https://github.com/josealm77/miniguardian-releases/releases">tar.gz</a>
-                <a href="https://github.com/josealm77/miniguardian-releases/releases">zip</a>
-                <a href="https://github.com/josealm77/miniguardian-releases/releases">SHA256SUMS</a>
-                <a href="https://github.com/josealm77/miniguardian-releases/releases">SHA256SUMS.asc</a>
-                <a href="https://github.com/josealm77/miniguardian-releases/releases">All 40 releases →</a>
+                <a href="https://github.com/josealm77/miniguardian-releases/releases/tag/v0.9.1-beta-50">.deb (amd64) — 36.2 MB download</a>
+                <a href="https://github.com/josealm77/miniguardian-releases/releases/tag/v0.9.1-beta-50">.rpm (x86_64) — 51.3 MB download</a>
+                <a href="https://github.com/josealm77/miniguardian-releases/releases/tag/v0.9.1-beta-50">tar.gz</a>
+                <a href="https://github.com/josealm77/miniguardian-releases/releases/tag/v0.9.1-beta-50">zip</a>
+                <a href="https://github.com/josealm77/miniguardian-releases/releases/tag/v0.9.1-beta-50">SHA256SUMS</a>
+                <a href="https://github.com/josealm77/miniguardian-releases/releases/tag/v0.9.1-beta-50">SHA256SUMS.asc</a>
+                <a href="https://github.com/josealm77/miniguardian-releases/releases">All releases →</a>
               </div>
               <p>The packages have roughly doubled from the old ~19&nbsp;MB: releases now bundle the signed Browser Guard, the threat feeds, and the newer tools.</p>
               <p>The Fedora .rpm downloads bigger than the .deb even though both carry nearly the same files — the .rpm uses gzip compression (older, weaker) while the .deb uses zstd (newer, tighter).</p>
@@ -1026,7 +1083,7 @@ $ sha256sum -c SHA256SUMS</pre>
             <a class="doc-link" href="https://github.com/josealm77/miniguardian-releases/blob/main/CHANGELOG.md">
               <span class="arrow" aria-hidden="true">→</span>
               <h3>Changelog</h3>
-              <p>Every notable user-facing change, by beta release — from the first betas to beta-49.</p>
+              <p>Every notable user-facing change, by beta release — from the first betas to beta-50.</p>
             </a>
             <a class="doc-link" href="https://github.com/josealm77/miniguardian-releases/releases">
               <span class="arrow" aria-hidden="true">→</span>
@@ -1052,8 +1109,8 @@ $ sha256sum -c SHA256SUMS</pre>
               </p>
               <p style="color:var(--ink-soft); margin:0;">
                 The company is founded and built by Jose Almendarez in Thief River Falls, Minnesota —
-                an independent, self-funded research effort, years in the making, now on its 49th
-                public beta.
+                an independent, self-funded research effort, years in the making, now on its 50th
+                public beta — sturdy enough to be called a guardian class system.
               </p>
             </div>
             <div class="about-card" id="support">
@@ -1071,7 +1128,7 @@ $ sha256sum -c SHA256SUMS</pre>
         <div class="wrap">
           <p class="big-line">We keep you and your information safe.</p>
           <p>Install the free beta, restart your browser, and the next time a site tries to quietly send your data to a tracker — you'll be asked first.</p>
-          <a class="btn btn-primary" href="https://github.com/josealm77/miniguardian-releases/releases">Download MiniGuardian beta-49</a>
+          <a class="btn btn-primary" href="https://github.com/josealm77/miniguardian-releases/releases/tag/v0.9.1-beta-50">Download MiniGuardian beta-50</a>
         </div>
       </div>
     </main>
@@ -1117,7 +1174,7 @@ $ sha256sum -c SHA256SUMS</pre>
         <div class="foot-base">
           <span>© 2026 Jayce Automata Research LLC</span>
           <span>Founded by Jose Almendarez</span>
-          <span>MiniGuardian 0.9.1-beta-49</span>
+          <span>MiniGuardian 0.9.1-beta-50</span>
         </div>
       </div>
     </footer>
