@@ -264,6 +264,29 @@
       .proof-stat .lbl { display: block; margin-top: 6px; font-weight: 700; font-size: 0.94rem; color: var(--code-ink); }
       .proof-note { margin: 0; max-width: 62em; opacity: 0.85; font-size: 0.98rem; }
 
+
+      /* Live proof strip */
+      .live-band { background: var(--code-bg); color: var(--code-ink); padding: 38px 0 34px; }
+      .live-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-bottom: 24px; }
+      .live-head h2 { color: var(--code-ink); font-size: clamp(1.4rem, 2.8vw, 1.9rem); margin: 0; }
+      .live-status {
+        display: inline-flex; align-items: center; gap: 9px;
+        font-weight: 900; font-size: 0.98rem; color: var(--code-ink);
+        border: 1px solid rgba(255, 232, 207, 0.45); border-radius: 999px; padding: 7px 16px 7px 13px;
+      }
+      .live-dot { width: 11px; height: 11px; border-radius: 50%; background: var(--amber); flex: none; }
+      .live-status.is-clear .live-dot { background: #8fd6a4; }
+      .live-status.is-attack .live-dot { background: var(--sun-3); }
+      .live-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 22px; }
+      .live-stat .big { display: block; font-size: 2.1rem; font-weight: 900; color: var(--sun-1); line-height: 1.1; }
+      .live-stat .lbl { display: block; margin-top: 6px; font-weight: 700; font-size: 0.94rem; color: var(--code-ink); }
+      .live-foot { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; }
+      .live-foot p { margin: 0; opacity: 0.85; font-size: 0.98rem; }
+      .live-foot a { color: var(--sun-1); font-weight: 900; text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 44px; padding: 6px 2px; }
+      .live-unavailable { margin: 0 0 22px; font-weight: 800; font-size: 1.05rem; }
+      .live-stats[hidden], .live-status[hidden] { display: none; }
+      @media (max-width: 900px) { .live-stats { grid-template-columns: 1fr 1fr; } }
+
       /* Dashboard */
       section.dark { background: var(--code-bg); color: var(--code-ink); }
       section.dark .kicker { color: var(--sun-1); }
@@ -593,6 +616,28 @@
           <strong>New in beta-48</strong>
           <p>Security fixes: package installs are sealed again — installs from beta-43 through beta-47 ran unsealed, and upgrading seals them. The download guard never acts through symlinks, governed agents reach only listed Unix sockets, and agent-written Claude settings can't redirect Claude. Fetch tools use web-only URLs with checked redirects — no request smuggling, no headless Chromium. The session hub and hook bridge no longer fail open, and deploy.sh never builds as root.</p>
           <a href="https://github.com/josealm77/miniguardian-releases/blob/main/CHANGELOG.md">Read the changelog →</a>
+        </div>
+      </div>
+
+
+      <!-- Live from the Amsterdam test server -->
+      <div class="live-band" id="live-proof">
+        <div class="wrap">
+          <div class="live-head">
+            <h2>Live from our Amsterdam test server</h2>
+            <span class="live-status" id="liveStatus" aria-live="polite"><span class="live-dot" aria-hidden="true"></span><span id="liveStatusText">Checking…</span></span>
+          </div>
+          <p class="live-unavailable" id="liveUnavailable" hidden>Live numbers unavailable right now</p>
+          <div class="live-stats" id="liveStats">
+            <div class="live-stat"><span class="big" id="liveBlocked">—</span><span class="lbl">blocked attempts today</span></div>
+            <div class="live-stat"><span class="big" id="liveAttackers">—</span><span class="lbl">different attackers today</span></div>
+            <div class="live-stat"><span class="big" id="liveDetected">—</span><span class="lbl">detected today</span></div>
+            <div class="live-stat"><span class="big" id="liveContained">—</span><span class="lbl">contained today</span></div>
+          </div>
+          <div class="live-foot">
+            <p>Data updates every 10 minutes and is shown 15 minutes behind, on purpose.</p>
+            <a href="proof.html">See the full live proof</a>
+          </div>
         </div>
       </div>
 
@@ -1306,6 +1351,59 @@ $ sha256sum -c SHA256SUMS</pre>
         document.addEventListener("keydown", function (e) {
           if (e.key === "Escape" && overlay.classList.contains("open")) closeLetter();
         });
+      })();
+    </script>
+
+    <script>
+      (function () {
+        var statusEl = document.getElementById("liveStatus");
+        var statusText = document.getElementById("liveStatusText");
+        var statsEl = document.getElementById("liveStats");
+        var unavailableEl = document.getElementById("liveUnavailable");
+        function isCount(v) { return typeof v === "number" && isFinite(v) && v >= 0; }
+        function plainStatus(raw) {
+          var s = String(raw || "").toUpperCase();
+          if (s === "NORMAL" || s === "RECOVERY" || s === "CALM") return { text: "All clear", cls: "is-clear" };
+          if (s === "HOSTILE" || s === "PARANOID" || s === "ALERT") return { text: "Under attack: blocking", cls: "is-attack" };
+          return { text: "Watching", cls: "" };
+        }
+        function showUnavailable() {
+          statsEl.hidden = true;
+          unavailableEl.hidden = false;
+          statusEl.hidden = true;
+        }
+        function loadLive() {
+          var url = "https://raw.githubusercontent.com/josealm77/miniguardian-proof/main/latest.json?t=" + Math.floor(Date.now() / 600000);
+          fetch(url)
+            .then(function (r) { if (!r.ok) throw new Error("bad response"); return r.json(); })
+            .then(function (data) {
+              var today = data && data.today;
+              if (!today || !today.blocked || typeof today.blocked !== "object") throw new Error("invalid data");
+              var blockedTotal = 0;
+              var keys = Object.keys(today.blocked);
+              for (var i = 0; i < keys.length; i++) {
+                var v = today.blocked[keys[i]];
+                if (!isCount(v)) throw new Error("invalid data");
+                blockedTotal += v;
+              }
+              if (!isCount(today.unique_sources) || !isCount(today.detected) || !isCount(today.contained)) {
+                throw new Error("invalid data");
+              }
+              var st = plainStatus(data.status);
+              statusText.textContent = st.text;
+              statusEl.className = "live-status" + (st.cls ? " " + st.cls : "");
+              statusEl.hidden = false;
+              document.getElementById("liveBlocked").textContent = blockedTotal.toLocaleString();
+              document.getElementById("liveAttackers").textContent = today.unique_sources.toLocaleString();
+              document.getElementById("liveDetected").textContent = today.detected.toLocaleString();
+              document.getElementById("liveContained").textContent = today.contained.toLocaleString();
+              statsEl.hidden = false;
+              unavailableEl.hidden = true;
+            })
+            .catch(showUnavailable);
+        }
+        loadLive();
+        setInterval(loadLive, 300000);
       })();
     </script>
   </body>
