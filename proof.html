@@ -30,7 +30,7 @@ a{color:var(--accent)}
 <body>
 <main>
 <p class="status" id="status">—</p>
-<h1>This server is under attack right now. Here's what MiniGuardian is doing about it.</h1>
+<h1 id="headline">This server is protected by MiniGuardian.</h1>
 <p class="updated" id="updated">Loading the latest numbers…</p>
 <div id="content"></div>
 <div class="card"><p>An open security challenge is coming. Rules first.</p></div>
@@ -52,7 +52,14 @@ const num = v => (typeof v === "number" && isFinite(v)) ? v : 0;
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function render(d) {
   const PLAIN = {NORMAL:"All clear", RECOVERY:"All clear", CALM:"All clear", SUSPICIOUS:"Watching", HOSTILE:"Under attack: blocking", PARANOID:"Under attack: blocking", ALERT:"Under attack: blocking"};
-  document.getElementById("status").textContent = PLAIN[d.status] || "Watching";
+  const plain = PLAIN[d.status] || "Watching";
+  document.getElementById("status").textContent = plain;
+  const HEADLINES = {
+    "All clear": "This server is online and being watched. Here's what MiniGuardian has stopped.",
+    "Watching": "Something unusual is going on. MiniGuardian is watching closely.",
+    "Under attack: blocking": "This server is under attack right now. Here's what MiniGuardian is doing about it."
+  };
+  document.getElementById("headline").textContent = HEADLINES[plain] || "This server is protected by MiniGuardian.";
   const when = d.generated_at ? new Date(d.generated_at) : null;
   document.getElementById("updated").textContent = when && !isNaN(when)
     ? "Updated " + when.toLocaleTimeString([], {hour:"numeric", minute:"2-digit"}) + " your time — data updates every 10 minutes and is shown 15 minutes behind, on purpose"
