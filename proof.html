@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MiniGuardian — Live Proof | Jayce Automata Research</title>
+<!-- self-contained: system font stack, no third-party loads -->
+<style>
+:root{--bg:#0b1020;--card:#141b33;--ink:#eef1ff;--muted:#a7b0d0;--accent:#5eead4;--line:#263056}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;line-height:1.55}
+main{max-width:960px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.15;margin:0 0 12px}
+h2{font-size:22px;margin:40px 0 14px}
+.status{display:inline-block;padding:4px 14px;border:1px solid var(--accent);border-radius:999px;color:var(--accent);font-weight:800;letter-spacing:.08em}
+.updated{color:var(--muted);margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card .n{font-size:34px;font-weight:900}
+.card .t{font-weight:800}.card .d{color:var(--muted);font-size:14px}
+.big3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.big3 .n{font-size:48px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:160px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.bar{flex:1;background:var(--accent);border-radius:6px 6px 0 0;min-height:3px;position:relative}
+.bar span{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--muted)}
+.note{color:var(--muted);font-size:14px}
+a{color:var(--accent)}
+.unavailable{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+</style>
+</head>
+<body>
+<main>
+<p class="status" id="status">—</p>
+<h1>This server is under attack right now. Here's what MiniGuardian is doing about it.</h1>
+<p class="updated" id="updated">Loading the latest numbers…</p>
+<div id="content"></div>
+<h2>Think you can get in?</h2>
+<div class="card"><p>Rules coming soon.</p></div>
+</main>
+<script>
+// Data repo raw-file base address. Sample file stays local for building;
+// the live page reads only this address and shows "unavailable" until real data lands.
+const DATA_URL = "https://raw.githubusercontent.com/josealm77/miniguardian-proof/main";
+const DATA_REPO_URL = "https://github.com/josealm77/miniguardian-proof";
+const TYPES = [
+  ["scan", "Port scans", "Someone checking which doors are open"],
+  ["ssh_bruteforce", "Password guessing", "Trying logins over and over"],
+  ["web_probe", "Website probing", "Looking for weak pages or admin panels"],
+  ["flood", "Flood attempts", "Trying to overwhelm the server"],
+  ["malware_c2", "Malware contact attempts", "Malware trying to phone home"],
+  ["other", "Other", "Everything else MiniGuardian stopped"]
+];
+const num = v => (typeof v === "number" && isFinite(v)) ? v : 0;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function render(d) {
+  const PLAIN = {NORMAL:"All clear", RECOVERY:"All clear", CALM:"All clear", SUSPICIOUS:"Watching", HOSTILE:"Under attack: blocking", PARANOID:"Under attack: blocking", ALERT:"Under attack: blocking"};
+  document.getElementById("status").textContent = PLAIN[d.status] || "Watching";
+  const when = d.generated_at ? new Date(d.generated_at) : null;
+  document.getElementById("updated").textContent = when && !isNaN(when)
+    ? "Updated " + when.toLocaleString() + " — data updates every 10 minutes and is shown 15 minutes behind, on purpose"
+    : "Data updates every 10 minutes and is shown 15 minutes behind, on purpose";
+  const today = d.today || {}, blocked = today.blocked || {};
+  const totals = d.totals || {}, tBlocked = totals.blocked || {};
+  const days = Array.isArray(d.last_14_days) ? d.last_14_days.slice(-14) : [];
+  const max = Math.max(1, ...days.map(x => num(x.blocked_total)));
+  const totalBlocked = TYPES.reduce((s, [k]) => s + num(tBlocked[k]), 0);
+  const hash = (d.signature && d.signature.day_hash) ? String(d.signature.day_hash).slice(0, 16) : "";
+  document.getElementById("content").innerHTML = `
+    <h2>Today</h2>
+    <div class="grid">${TYPES.map(([k, t, desc]) => `
+      <div class="card"><div class="n">${num(blocked[k])}</div><div class="t">${t}</div><div class="d">${desc}</div></div>`).join("")}
+    </div>
+    <p>Blocked numbers count blocked attempts. Different attackers today: <strong>${num(today.unique_sources)}</strong></p>
+    <h2>What MiniGuardian did</h2>
+    <div class="big3">
+      <div class="card"><div class="n">${num(today.detected)}</div><div class="t">Detected</div><div class="d">MiniGuardian noticed it.</div></div>
+      <div class="card"><div class="n">${num(today.contained)}</div><div class="t">Contained</div><div class="d">It was stopped before doing harm.</div></div>
+      <div class="card"><div class="n">${num(today.recovered)}</div><div class="t">Recovered</div><div class="d">Something was changed and MiniGuardian put it back.</div></div>
+    </div>
+    <h2>Last 14 days</h2>
+    <div class="bars">${days.map(x => `
+      <div class="bar" style="height:${Math.max(3, num(x.blocked_total) / max * 100)}%" title="${esc(x.date)}: ${num(x.blocked_total)} blocked"><span>${num(x.blocked_total)}</span></div>`).join("") || '<p class="note">No days recorded yet.</p>'}
+    </div>
+    <h2>Since launch</h2>
+    <div class="card">
+      <p><strong>${totalBlocked}</strong> attacks blocked since ${esc(totals.since || "launch")}, from <strong>${num(totals.unique_sources)}</strong> different attackers.</p>
+      <p>Running MiniGuardian ${esc(d.miniguardian || "")} for ${num(d.uptime_days)} days.</p>
+    </div>
+    <p class="note">Each day's numbers are signed and chained to the day before, so nobody (including us) can quietly change them later.${hash ? " Today's fingerprint: <code>" + esc(hash) + "…</code>" : ""}${DATA_REPO_URL ? ' <a href="' + esc(DATA_REPO_URL) + '">See the signed data</a>.' : ""}</p>
+    <p class="note">We don't claim nobody can get in. This page shows what we detect, contain and recover from, openly.</p>`;
+}
+function load(){ fetch(DATA_URL + "/latest.json?t=" + Math.floor(Date.now() / 600000), { cache: "no-store" })
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(render)
+  .catch(() => {
+    document.getElementById("status").textContent = "—";
+    document.getElementById("updated").textContent = "";
+    document.getElementById("content").innerHTML =
+      '<div class="unavailable">Live numbers unavailable right now.</div>';
+  }); }
+load(); setInterval(load, 300000);
+</script>
+</body>
+</html>
