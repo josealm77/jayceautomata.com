@@ -33,8 +33,7 @@ a{color:var(--accent)}
 <h1>This server is under attack right now. Here's what MiniGuardian is doing about it.</h1>
 <p class="updated" id="updated">Loading the latest numbers…</p>
 <div id="content"></div>
-<h2>Think you can get in?</h2>
-<div class="card"><p>Rules coming soon.</p></div>
+<div class="card"><p>An open security challenge is coming. Rules first.</p></div>
 </main>
 <script>
 // Data repo raw-file base address. Sample file stays local for building;
@@ -56,7 +55,7 @@ function render(d) {
   document.getElementById("status").textContent = PLAIN[d.status] || "Watching";
   const when = d.generated_at ? new Date(d.generated_at) : null;
   document.getElementById("updated").textContent = when && !isNaN(when)
-    ? "Updated " + when.toLocaleString() + " — data updates every 10 minutes and is shown 15 minutes behind, on purpose"
+    ? "Updated " + when.toLocaleTimeString([], {hour:"numeric", minute:"2-digit"}) + " your time — data updates every 10 minutes and is shown 15 minutes behind, on purpose"
     : "Data updates every 10 minutes and is shown 15 minutes behind, on purpose";
   const today = d.today || {}, blocked = today.blocked || {};
   const totals = d.totals || {}, tBlocked = totals.blocked || {};
@@ -65,7 +64,7 @@ function render(d) {
   const totalBlocked = TYPES.reduce((s, [k]) => s + num(tBlocked[k]), 0);
   const hash = (d.signature && d.signature.day_hash) ? String(d.signature.day_hash).slice(0, 16) : "";
   document.getElementById("content").innerHTML = `
-    <h2>Today</h2>
+    <h2>Today (UTC)</h2>
     <div class="grid">${TYPES.map(([k, t, desc]) => `
       <div class="card"><div class="n">${num(blocked[k])}</div><div class="t">${t}</div><div class="d">${desc}</div></div>`).join("")}
     </div>
@@ -82,8 +81,8 @@ function render(d) {
     </div>
     <h2>Since launch</h2>
     <div class="card">
-      <p><strong>${totalBlocked}</strong> attacks blocked since ${esc(totals.since || "launch")}, from <strong>${num(totals.unique_sources)}</strong> different attackers.</p>
-      <p>Running MiniGuardian ${esc(d.miniguardian || "")} for ${num(d.uptime_days)} days.</p>
+      <p><strong>${totalBlocked}</strong> blocked attempts since ${esc(totals.since || "launch")} UTC, from <strong>${num(totals.unique_sources)}</strong> different attackers.</p>
+      <p>Running MiniGuardian ${esc(d.miniguardian || "")} for ${num(d.uptime_days)} ${num(d.uptime_days) === 1 ? "day" : "days"}.</p>
     </div>
     <p class="note">Each day's numbers are signed and chained to the day before, so nobody (including us) can quietly change them later.${hash ? " Today's fingerprint: <code>" + esc(hash) + "…</code>" : ""}${DATA_REPO_URL ? ' <a href="' + esc(DATA_REPO_URL) + '">See the signed data</a>.' : ""}</p>
     <p class="note">We don't claim nobody can get in. This page shows what we detect, contain and recover from, openly.</p>`;
