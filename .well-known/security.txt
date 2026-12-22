@@ -1,0 +1,20 @@
+# Security contact for jayceautomata.com
+#
+# This website is a static page hosted on GitHub Pages. It does not run
+# MiniGuardian or any server software of ours, and it has no logins,
+# forms, accounts or user data.
+#
+# There is no bug bounty program and no payment for reports.
+#
+# Known and out of scope: missing or weak HTTP headers (GitHub Pages does
+# not let us set them), clickjacking on static pages, SPF/DKIM/DMARC
+# findings, TLS settings controlled by GitHub, version disclosure, and
+# other automated-scanner results without a working proof of impact.
+#
+# If you found a real problem in MiniGuardian itself, write to the
+# contact below and say it is about MiniGuardian.
+
+Contact: mailto:josealmendarez@jayceautomata.com
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://jayceautomata.com/.well-known/security.txt
